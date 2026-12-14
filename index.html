@@ -1,32 +1,7 @@
 ---
 layout: default
+title: Notes
 ---
 
-{% comment %}
-TODO: Consider adding back a "Sections" concept in the future:
-- Small, fixed set of high-level categories for top-level filtering
-- Separate from free-form tags which can grow over time
-- Would use a dedicated sections field vs categories/tags
-{% endcomment %}
-
-<!-- Browse Tags Link -->
-<div class="page-header">
-  <a href="{{ site.baseurl }}/tags/" class="browse-tags">Browse tags</a>
-</div>
-
-<!-- Posts -->
-<div class="posts" id="postContainer">
-  {% for post in site.posts %}
-    <article class="post-card">
-      <h2 class="post-title"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
-
-      <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %d, %Y" }}</time>
-      
-      <div class="post-excerpt">
-        {{ post.excerpt }}
-      </div>
-      
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+<h1 class="page-title">Notes</h1>
+{% include note-list.html notes=site.posts %}

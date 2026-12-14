@@ -2,10 +2,10 @@
 layout: default
 ---
 
-<article>
+<article class="reading-column">
   <header class="article-header">
-    <h1 class="article-title">{{ page.title }}</h1>
-    <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+    <time class="note-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
   </header>
 
   <div class="article-content">
@@ -15,18 +15,16 @@ layout: default
       {{ content }}
     {% endif %}
   </div>
-  
-  {% if page.categories %}
-    {% assign tags_clean = page.categories | uniq | sort_natural %}
-    {% if tags_clean.size > 0 %}
-      <section class="topics-section">
-        <h3 class="topics-label">Topics</h3>
-        <div class="topics-list">
-          {% for tag in tags_clean %}
-            <a href="{{ site.baseurl }}/tags/{{ tag | slugify }}/" class="topic-chip">{{ tag }}</a>
-          {% endfor %}
-        </div>
-      </section>
-    {% endif %}
+
+  {% assign topics = page.categories | uniq | sort_natural %}
+  {% if topics.size > 0 %}
+    <section class="topics-section">
+      <h2>Topics</h2>
+      <ul class="topics-list" role="list">
+        {% for topic in topics %}
+          <li><a href="{{ '/tags/' | relative_url }}#{{ topic | slugify }}">{{ topic | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
   {% endif %}
 </article>

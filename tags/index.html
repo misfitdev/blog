@@ -1,20 +1,20 @@
 ---
 layout: default
-title: All Categories
+title: Topics
+permalink: /tags/
 ---
 
-<div class="tag-header">
-  <h1>All Categories</h1>
-  <p>Browse posts by topic</p>
-</div>
-
-<div class="tag-cloud">
-  {% assign sorted_categories = site.categories | sort %}
-  {% for category in sorted_categories %}
-    {% assign category_slug = category[0] | slugify %}
-    {% assign category_count = category[1] | size %}
-    <a href="{{ site.baseurl }}/tags/{{ category_slug }}/" class="tag-cloud-item">
-      {{ category[0] }} <span class="tag-cloud-count">({{ category_count }})</span>
-    </a>
-  {% endfor %}
-</div>
+<h1 class="page-title">Topics</h1>
+{% assign sorted_categories = site.categories | sort %}
+{% for category in sorted_categories %}
+  <section class="topic-group" id="{{ category[0] | slugify }}">
+    <h2>{{ category[0] | escape }}</h2>
+    <ul>
+      {% for note in category[1] %}
+        <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% else %}
+  <p>No topics yet.</p>
+{% endfor %}

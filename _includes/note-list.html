@@ -1,0 +1,11 @@
+{% for note in include.notes %}
+  <article class="note-row">
+    <time class="note-date" datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%B %-d, %Y" }}</time>
+    <div>
+      <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+      <div class="note-excerpt">{{ note.excerpt }}</div>
+    </div>
+  </article>
+{% else %}
+  <p>No notes yet.</p>
+{% endfor %}
