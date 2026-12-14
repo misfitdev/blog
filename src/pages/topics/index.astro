@@ -1,5 +1,6 @@
 ---
 import Zine from "../../layouts/Zine.astro";
+import Ransom from "../../components/Ransom.astro";
 import Stamp from "../../components/Stamp.astro";
 import { allPosts, byTopic } from "../../lib/posts";
 
@@ -8,7 +9,7 @@ const topics = byTopic(await allPosts());
 
 <Zine title="Topics" description="Notes from Misfit Development, by topic." current="topics">
   <header class="listing-head">
-    <h1 class="listing-title">Topics</h1>
+    <Ransom text="Topics" class="listing-title" />
     <p class="listing-blurb">Threads that run across sections.</p>
   </header>
   {
@@ -17,6 +18,7 @@ const topics = byTopic(await allPosts());
         {topics.map(({ topic, slug, posts }) => (
           <li>
             <a href={`/topics/${slug}/`}>{topic}</a>
+            <span class="leader" aria-hidden="true" />
             <span>
               {posts.length} {posts.length === 1 ? "note" : "notes"}
             </span>

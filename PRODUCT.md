@@ -21,12 +21,13 @@ Notes is the Misfit Development zine, published at `blog.misfit.dev`. The apex i
 - The home page is a contents page. It starts with 2–4 of the newest posts as featured cover stories, followed by every section, including empty ones, which show a "coming soon" line.
 - A separate reverse-chronological feed exists but is not the default view.
 - `categories` stay as cross-cutting topics.
-- Shared assets (`assets/misfit/`) are copied from the apex repo. Intentional changes go to both repos.
+- Only the favicon (`public/assets/misfit/favicon.svg`) is shared with the apex repo.
 
 ## Brand Commitments
 
 - The name is Misfit Development, and the zine is "Notes". The apex nav label "Notes" links here.
-- The world is a punk show: the flyer is the apex and the zine is Notes. It includes a small stencil-lettering nod to The Misfits.
+- The world is a punk show: the flyer is the apex and the zine is Notes. They are the same scene but different objects, so the zine never reuses the flyer's fonts, pink, paper, or torn edges.
+- The zine look is a black-and-white photocopy: typewriter text, ransom-note headlines, staples and tape, and a yellow highlighter as the only color.
 - Sections use zine names: Dispatches (essays), Liner Notes (project write-ups), Prank Calls (satire), Repair Manual (how-tos).
 
 ## Evidence on Hand

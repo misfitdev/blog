@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Zine from "../layouts/Zine.astro";
-import Strip from "../components/Strip.astro";
+import Ransom from "../components/Ransom.astro";
 import { allPosts, formatDate, isoDate, postsIn, topicSlug, type Post } from "../lib/posts";
 import { sectionBySlug } from "../data/sections";
 
@@ -23,19 +23,19 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
 ---
 
 <Zine title={post.data.title} description={post.data.description}>
-  <article class="page">
-    <header class="page-head">
-      <h1 class="page-title">{post.data.title}</h1>
-      <p class="page-meta">
-        Filed under <a href={`/sections/${section.slug}/`}>{section.name}</a>
-        <span aria-hidden="true"> · </span>
+  <article class="article">
+    <header class="article-head">
+      <Ransom text={post.data.title} class="article-title" />
+      <p class="article-meta">
+        Filed under <a class="filed" href={`/sections/${section.slug}/`}>{section.name}</a>
+        <span aria-hidden="true"> // </span>
         <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
       </p>
     </header>
 
     {
       tocItems.length > 0 && (
-        <nav class="page-toc" aria-labelledby="toc-heading">
+        <nav class="article-toc" aria-labelledby="toc-heading">
           <h2 id="toc-heading">On these pages</h2>
           <ol role="list">
             {tocItems.map((h) => (
@@ -52,11 +52,11 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
       <Content />
     </div>
 
-    <footer class="page-foot">
+    <footer class="article-foot">
       {
         post.data.topics.length > 0 && (
-          <div class="page-topics">
-            <Strip as="h2">Topics</Strip>
+          <div class="article-topics">
+            <h2 class="typed-head">Topics</h2>
             <ul role="list">
               {post.data.topics.map((t) => (
                 <li>
@@ -67,8 +67,8 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
           </div>
         )
       }
-      <div class="page-more">
-        <Strip as="h2" tone="ink">More {section.name}</Strip>
+      <div class="article-more">
+        <h2 class="typed-head">More {section.name}</h2>
         {
           more.length > 0 ? (
             <ul role="list">
@@ -79,7 +79,7 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
               ))}
             </ul>
           ) : (
-            <p class="page-more-empty">This is the only one so far. <a href="/">Back to contents</a></p>
+            <p class="article-more-empty">This is the only one so far. <a href="/">Back to contents</a></p>
           )
         }
       </div>
@@ -101,19 +101,19 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
     mermaid.initialize({
       startOnLoad: false,
       theme: "base",
-      fontFamily: "system-ui, sans-serif",
+      fontFamily: "\"Courier Prime\", monospace",
       themeVariables: {
-        background: "#faf4e9",
-        primaryColor: "#faf4e9",
-        primaryTextColor: "#161513",
-        primaryBorderColor: "#161513",
-        lineColor: "#161513",
-        secondaryColor: "#eee8dd",
-        tertiaryColor: "#eee8dd",
-        actorBkg: "#faf4e9",
-        actorBorder: "#161513",
-        noteBkgColor: "#ff2184",
-        noteTextColor: "#161513",
+        background: "#fbfbf8",
+        primaryColor: "#fbfbf8",
+        primaryTextColor: "#121212",
+        primaryBorderColor: "#121212",
+        lineColor: "#121212",
+        secondaryColor: "#e4e4e0",
+        tertiaryColor: "#e4e4e0",
+        actorBkg: "#fbfbf8",
+        actorBorder: "#121212",
+        noteBkgColor: "#f4ff4f",
+        noteTextColor: "#121212",
       },
     });
     await mermaid.run({ nodes });

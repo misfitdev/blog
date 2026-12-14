@@ -1,6 +1,6 @@
 ---
 import Zine from "../layouts/Zine.astro";
-import Strip from "../components/Strip.astro";
+import Ransom from "../components/Ransom.astro";
 import Stamp from "../components/Stamp.astro";
 import { allPosts, bySection, coverStories, formatDate, formatShortDate, isoDate } from "../lib/posts";
 import { sectionBySlug } from "../data/sections";
@@ -10,30 +10,30 @@ const cover = coverStories(posts);
 const contents = bySection(posts);
 ---
 
-<Zine current="contents" sheet="torn">
+<Zine current="contents">
   <div class="cover">
-    <h1 class="cover-title">
-      <span class="cover-name"><i class="stock" aria-hidden="true"></i>Notes</span>
-      <span class="cover-sub"><i class="stock" aria-hidden="true"></i>A Misfit Development zine</span>
-    </h1>
-    <p class="cover-tagline"><i class="stock" aria-hidden="true"></i>Grabbed from the merch table. Essays, project write-ups, satire, and fixes.</p>
+    <Ransom text="Notes" class="cover-title" seed={3} />
+    <p class="cover-sub">
+      A Misfit Development zine. <mark>Essays, project write-ups, satire, and fixes.</mark>
+    </p>
   </div>
 
   {
     cover.length > 0 && (
       <section class="cover-stories" aria-labelledby="cover-heading">
-        <Strip id="cover-heading">Fresh off the copier</Strip>
-        <ol class="stories" role="list" data-count={cover.length}>
+        <h2 class="typed-head" id="cover-heading">Fresh off the copier</h2>
+        <ol class="clippings" role="list" data-count={cover.length}>
           {cover.map((post, i) => (
-            <li class:list={["story", { "story-lead": i === 0 }]}>
-              <i class="stock" aria-hidden="true" />
+            <li class:list={["clipping", { "clipping-lead": i === 0 }]}>
               <h3>
-                <a href={`/${post.id}/`}>{post.data.title}</a>
+                <a href={`/${post.id}/`}>
+                  {i === 0 ? <Ransom as="span" text={post.data.title} seed={i + 7} /> : post.data.title}
+                </a>
               </h3>
-              <p class="story-dek">{post.data.description}</p>
-              <p class="story-meta">
+              <p class="clipping-dek">{post.data.description}</p>
+              <p class="clipping-meta">
                 <a href={`/sections/${post.data.section}/`}>{sectionBySlug(post.data.section).name}</a>
-                <span aria-hidden="true"> · </span>
+                <span aria-hidden="true"> // </span>
                 <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
               </p>
             </li>
@@ -44,7 +44,7 @@ const contents = bySection(posts);
   }
 
   <section class="contents" aria-labelledby="contents-heading">
-    <Strip id="contents-heading" tone="ink">Contents</Strip>
+    <h2 class="typed-head" id="contents-heading">Contents</h2>
     <div class="departments">
       {
         contents.map(({ section, posts: list }) => (
@@ -54,10 +54,11 @@ const contents = bySection(posts);
             </h3>
             <p class="department-blurb">{section.blurb}</p>
             {list.length > 0 ? (
-              <ul class="department-list" role="list">
+              <ul class="leaders" role="list">
                 {list.map((post) => (
                   <li>
                     <a href={`/${post.id}/`}>{post.data.title}</a>
+                    <span class="leader" aria-hidden="true" />
                     <time datetime={isoDate(post.data.date)}>
                       {formatShortDate(post.data.date)}, {post.data.date.getUTCFullYear()}
                     </time>
@@ -71,6 +72,6 @@ const contents = bySection(posts);
         ))
       }
     </div>
-    <p class="contents-foot"><a href="/timeline/">Read it all in order, newest first</a></p>
+    <p class="aside-link"><a href="/timeline/">Read it all in order, newest first</a></p>
   </section>
 </Zine>

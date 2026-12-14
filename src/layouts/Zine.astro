@@ -1,19 +1,23 @@
 ---
+import "@fontsource/courier-prime/latin-400.css";
+import "@fontsource/courier-prime/latin-400-italic.css";
+import "@fontsource/courier-prime/latin-700.css";
+import "@fontsource/special-elite/latin-400.css";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/archivo-black/latin-400.css";
+import "@fontsource/abril-fatface/latin-400.css";
 import "../styles/zine.css";
 
 interface Props {
   title?: string;
   description?: string;
   current?: "contents" | "timeline" | "topics";
-  sheet?: "torn" | "page";
 }
 
-const { title, description, current, sheet = "page" } = Astro.props;
-const siteName = "Notes";
-const fullTitle = title ? `${title} · ${siteName} · Misfit Development` : `${siteName} · Misfit Development`;
+const { title, description, current } = Astro.props;
+const fullTitle = title ? `${title} · Notes · Misfit Development` : "Notes · Misfit Development";
 const desc = description ?? "The Misfit Development zine: essays, project write-ups, satire, and fixes.";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const asset = (p: string) => `/assets/misfit/${p}`;
 ---
 
 <!doctype html>
@@ -24,25 +28,18 @@ const asset = (p: string) => `/assets/misfit/${p}`;
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:title" content={title ?? "Notes"} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Misfit Development" />
-    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href="/assets/misfit/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Notes from Misfit Development" href="/feed.xml" />
-    <link rel="preload" href={asset("permanent-marker-latin.woff2")} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={asset("rubik-dirt-latin.woff2")} as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href={asset("site.css")} />
-    <slot name="head" />
   </head>
-  <body class="zine">
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class={`sheet sheet-${sheet}`}>
-      <header class="zine-masthead">
-        <a class="flyer-link" href="https://misfit.dev/">
-          <img src={asset("favicon.svg")} width="28" height="28" alt="" />
-          Misfit Development
-        </a>
+    <div class="page">
+      <header class="masthead">
+        <a class="masthead-name" href="/">Notes</a>
         <nav aria-label="Main">
           <a href="/" aria-current={current === "contents" ? "page" : undefined}>Contents</a>
           <a href="/timeline/" aria-current={current === "timeline" ? "page" : undefined}>Timeline</a>
@@ -55,11 +52,9 @@ const asset = (p: string) => `/assets/misfit/${p}`;
         <slot />
       </main>
 
-      <footer class="zine-footer">
-        <a class="github-sticker" href="https://github.com/misfitdev" aria-label="Misfit Development on GitHub">
-          <img src={asset("flyer-github.webp")} width="32" height="32" alt="" />
-        </a>
-        <a href="https://misfit.dev/">Back to the flyer</a>
+      <footer class="colophon">
+        <p>Typed, copied, and stapled by <a href="https://misfit.dev/">Misfit Development</a>.</p>
+        <p><a href="https://github.com/misfitdev">GitHub</a></p>
       </footer>
     </div>
   </body>
