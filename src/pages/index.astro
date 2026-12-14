@@ -1,50 +1,55 @@
 ---
 import Zine from "../layouts/Zine.astro";
-import Ransom from "../components/Ransom.astro";
-import Stamp from "../components/Stamp.astro";
+import Doodle from "../components/Doodle.astro";
+import Scrawl from "../components/Scrawl.astro";
 import { allPosts, bySection, coverStories, formatDate, formatShortDate, isoDate } from "../lib/posts";
 import { sectionBySlug } from "../data/sections";
 
 const posts = await allPosts();
-const cover = coverStories(posts);
+const [lead, ...rest] = coverStories(posts);
 const contents = bySection(posts);
 ---
 
-<Zine current="contents">
-  <div class="cover">
-    <Ransom text="Notes" class="cover-title" seed={3} />
-    <p class="cover-sub">
-      A Misfit Development zine. <mark>Essays, project write-ups, satire, and fixes.</mark>
-    </p>
-  </div>
-
+<Zine current="contents" cover>
   {
-    cover.length > 0 && (
-      <section class="cover-stories" aria-labelledby="cover-heading">
-        <h2 class="typed-head" id="cover-heading">Fresh off the copier</h2>
-        <ol class="clippings" role="list" data-count={cover.length}>
-          {cover.map((post, i) => (
-            <li class:list={["clipping", { "clipping-lead": i === 0 }]}>
-              <h3>
-                <a href={`/${post.id}/`}>
-                  {i === 0 ? <Ransom as="span" text={post.data.title} seed={i + 7} /> : post.data.title}
-                </a>
-              </h3>
-              <p class="clipping-dek">{post.data.description}</p>
-              <p class="clipping-meta">
-                <a href={`/sections/${post.data.section}/`}>{sectionBySlug(post.data.section).name}</a>
-                <span aria-hidden="true"> // </span>
-                <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-              </p>
-            </li>
-          ))}
-        </ol>
+    lead && (
+      <section class="feature" aria-labelledby="feature-heading">
+        <h2 class="sr-only" id="feature-heading">Latest</h2>
+        <p class="ballpoint feature-note" aria-hidden="true">
+          new one!
+          <Doodle name="arrow" />
+        </p>
+        <article class="feature-frame">
+          <a class="strip strip-white" href={`/sections/${lead.data.section}/`}>
+            {sectionBySlug(lead.data.section).name}
+          </a>
+          <h3 class="feature-title">
+            <a href={`/${lead.id}/`}>{lead.data.title}</a>
+          </h3>
+          <p class="feature-dek">{lead.data.description}</p>
+          <p class="feature-date">
+            <time datetime={isoDate(lead.data.date)}>{formatDate(lead.data.date)}</time>
+          </p>
+          <Doodle name="star" class="feature-star feature-star-a" />
+          <Doodle name="star" class="feature-star feature-star-b" />
+        </article>
+        {
+          rest.length > 0 && (
+            <ul class="headline-line" role="list">
+              {rest.map((post) => (
+                <li>
+                  <a href={`/${post.id}/`}>{post.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </section>
     )
   }
 
   <section class="contents" aria-labelledby="contents-heading">
-    <h2 class="typed-head" id="contents-heading">Contents</h2>
+    <h2 class="hand-head" id="contents-heading">Contents.</h2>
     <div class="departments">
       {
         contents.map(({ section, posts: list }) => (
@@ -66,12 +71,15 @@ const contents = bySection(posts);
                 ))}
               </ul>
             ) : (
-              <Stamp />
+              <Scrawl />
             )}
           </section>
         ))
       }
     </div>
-    <p class="aside-link"><a href="/timeline/">Read it all in order, newest first</a></p>
+    <p class="aside-link">
+      <Doodle name="star" class="aside-star" />
+      <a href="/timeline/">Read it all in order, newest first</a>
+    </p>
   </section>
 </Zine>

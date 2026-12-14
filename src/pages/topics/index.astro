@@ -1,15 +1,14 @@
 ---
 import Zine from "../../layouts/Zine.astro";
-import Ransom from "../../components/Ransom.astro";
-import Stamp from "../../components/Stamp.astro";
+import Scrawl from "../../components/Scrawl.astro";
 import { allPosts, byTopic } from "../../lib/posts";
 
 const topics = byTopic(await allPosts());
 ---
 
-<Zine title="Topics" description="Notes from Misfit Development, by topic." current="topics">
+<Zine paper="newsprint" title="Topics" description="Notes from Misfit Development, by topic." current="topics">
   <header class="listing-head">
-    <Ransom text="Topics" class="listing-title" />
+    <h1 class="listing-title">Topics</h1>
     <p class="listing-blurb">Threads that run across sections.</p>
   </header>
   {
@@ -26,7 +25,7 @@ const topics = byTopic(await allPosts());
         ))}
       </ul>
     ) : (
-      <Stamp />
+      <Scrawl />
     )
   }
 </Zine>

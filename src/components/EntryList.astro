@@ -23,9 +23,10 @@ const { posts, showSection = true } = Astro.props;
             {showSection && (
               <>
                 {" "}
-                <span class="entry-filed">
-                  Filed under <a href={`/sections/${post.data.section}/`}>{sectionBySlug(post.data.section).name}</a>
-                </span>
+                <a class="strip" href={`/sections/${post.data.section}/`}>
+                  <span class="sr-only">Filed under </span>
+                  {sectionBySlug(post.data.section).name}
+                </a>
               </>
             )}
           </p>

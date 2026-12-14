@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: "arrow" | "star" | "underline";
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const art = {
+  arrow: {
+    viewBox: "0 0 120 60",
+    paths: ["M6 44 C 30 26, 64 16, 104 22", "M91 10 C 96 15, 100 18, 105 22 C 99 27, 94 31, 88 36"],
+  },
+  star: {
+    viewBox: "0 0 64 64",
+    paths: ["M32 3 L37 22 L58 13 L45 30 L61 44 L40 41 L36 61 L28 42 L8 50 L20 33 L4 18 L25 23 Z"],
+  },
+  underline: {
+    viewBox: "0 0 200 14",
+    paths: ["M3 9 C 40 5, 90 11, 140 6 S 185 8, 197 5"],
+  },
+}[name];
+---
+
+<svg
+  class:list={["doodle", `doodle-${name}`, className]}
+  viewBox={art.viewBox}
+  preserveAspectRatio={name === "underline" ? "none" : undefined}
+  aria-hidden="true"
+  focusable="false"
+>
+  {art.paths.map((d) => <path d={d} />)}
+</svg>

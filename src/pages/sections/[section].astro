@@ -1,8 +1,7 @@
 ---
 import Zine from "../../layouts/Zine.astro";
-import Ransom from "../../components/Ransom.astro";
 import EntryList from "../../components/EntryList.astro";
-import Stamp from "../../components/Stamp.astro";
+import Scrawl from "../../components/Scrawl.astro";
 import { allPosts, postsIn, type Post } from "../../lib/posts";
 import { sections, type Section } from "../../data/sections";
 
@@ -22,11 +21,11 @@ interface Props {
 const { section, posts } = Astro.props;
 ---
 
-<Zine title={section.name} description={`${section.name}: ${section.blurb}`} current="contents">
+<Zine paper="newsprint" title={section.name} description={`${section.name}: ${section.blurb}`} current="contents">
   <header class="listing-head">
-    <Ransom text={section.name} class="listing-title" />
+    <h1 class="listing-title">{section.name}</h1>
     <p class="listing-blurb">{section.blurb}</p>
   </header>
-  {posts.length > 0 ? <EntryList posts={posts} showSection={false} /> : <Stamp />}
+  {posts.length > 0 ? <EntryList posts={posts} showSection={false} /> : <Scrawl />}
   <p class="listing-foot"><a href="/">Back to contents</a></p>
 </Zine>

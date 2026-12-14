@@ -27,7 +27,7 @@ Notes is the Misfit Development zine, published at `blog.misfit.dev`. The apex i
 
 - The name is Misfit Development, and the zine is "Notes". The apex nav label "Notes" links here.
 - The world is a punk show: the flyer is the apex and the zine is Notes. They are the same scene but different objects, so the zine never reuses the flyer's fonts, pink, paper, or torn edges.
-- The zine look is a black-and-white photocopy: typewriter text, ransom-note headlines, staples and tape, and a yellow highlighter as the only color.
+- The zine look mashes up Sniffin' Glue (felt-tip marker headlines, typewriter body, dotted rules), Punk Magazine (the lumpy hand-drawn "NOTES" wordmark), Maximum Rocknroll (newsprint listings in dense justified columns, white-on-black strips), and riot grrrl zines (ballpoint notes, arrows, stars). Black ink only, no accent color.
 - Sections use zine names: Dispatches (essays), Liner Notes (project write-ups), Prank Calls (satire), Repair Manual (how-tos).
 
 ## Evidence on Hand

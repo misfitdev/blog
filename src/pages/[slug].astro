@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
 import Zine from "../layouts/Zine.astro";
-import Ransom from "../components/Ransom.astro";
 import { allPosts, formatDate, isoDate, postsIn, topicSlug, type Post } from "../lib/posts";
 import { sectionBySlug } from "../data/sections";
 
@@ -25,18 +24,39 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
 <Zine title={post.data.title} description={post.data.description}>
   <article class="article">
     <header class="article-head">
-      <Ransom text={post.data.title} class="article-title" />
-      <p class="article-meta">
-        Filed under <a class="filed" href={`/sections/${section.slug}/`}>{section.name}</a>
-        <span aria-hidden="true"> // </span>
-        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-      </p>
+      <h1 class="article-title">{post.data.title}</h1>
+      <dl class="article-meta">
+        <div>
+          <dt>What is it</dt>
+          <dd><a href={`/sections/${section.slug}/`}>{section.name}</a>.</dd>
+        </div>
+        <div>
+          <dt>When</dt>
+          <dd><time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>.</dd>
+        </div>
+        {
+          post.data.topics.length > 0 && (
+            <div>
+              <dt>Topics</dt>
+              <dd>
+                {post.data.topics.map((t, i) => (
+                  <>
+                    {i > 0 && ", "}
+                    <a href={`/topics/${topicSlug(t)}/`}>{t}</a>
+                  </>
+                ))}
+                .
+              </dd>
+            </div>
+          )
+        }
+      </dl>
     </header>
 
     {
       tocItems.length > 0 && (
         <nav class="article-toc" aria-labelledby="toc-heading">
-          <h2 id="toc-heading">On these pages</h2>
+          <h2 id="toc-heading" class="ballpoint">on these pages</h2>
           <ol role="list">
             {tocItems.map((h) => (
               <li>
@@ -53,22 +73,8 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
     </div>
 
     <footer class="article-foot">
-      {
-        post.data.topics.length > 0 && (
-          <div class="article-topics">
-            <h2 class="typed-head">Topics</h2>
-            <ul role="list">
-              {post.data.topics.map((t) => (
-                <li>
-                  <a href={`/topics/${topicSlug(t)}/`}>{t}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
       <div class="article-more">
-        <h2 class="typed-head">More {section.name}</h2>
+        <h2 class="hand-head hand-head-small">More {section.name}.</h2>
         {
           more.length > 0 ? (
             <ul role="list">
@@ -79,9 +85,10 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
               ))}
             </ul>
           ) : (
-            <p class="article-more-empty">This is the only one so far. <a href="/">Back to contents</a></p>
+            <p class="ballpoint article-more-empty">this is the only one so far!</p>
           )
         }
+        <p class="article-back"><a href="/">Back to contents</a></p>
       </div>
     </footer>
   </article>
@@ -103,16 +110,16 @@ const tocItems = post.data.toc ? headings.filter((h) => h.depth === 2) : [];
       theme: "base",
       fontFamily: "\"Courier Prime\", monospace",
       themeVariables: {
-        background: "#fbfbf8",
-        primaryColor: "#fbfbf8",
+        background: "#ebe8e0",
+        primaryColor: "#ffffff",
         primaryTextColor: "#121212",
         primaryBorderColor: "#121212",
         lineColor: "#121212",
-        secondaryColor: "#e4e4e0",
-        tertiaryColor: "#e4e4e0",
-        actorBkg: "#fbfbf8",
+        secondaryColor: "#dcd9d0",
+        tertiaryColor: "#dcd9d0",
+        actorBkg: "#ffffff",
         actorBorder: "#121212",
-        noteBkgColor: "#f4ff4f",
+        noteBkgColor: "#ffffff",
         noteTextColor: "#121212",
       },
     });

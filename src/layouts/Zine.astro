@@ -2,22 +2,31 @@
 import "@fontsource/courier-prime/latin-400.css";
 import "@fontsource/courier-prime/latin-400-italic.css";
 import "@fontsource/courier-prime/latin-700.css";
-import "@fontsource/special-elite/latin-400.css";
-import "@fontsource/anton/latin-400.css";
-import "@fontsource/archivo-black/latin-400.css";
-import "@fontsource/abril-fatface/latin-400.css";
+import "@fontsource/just-another-hand/latin-400.css";
+import "@fontsource/gochi-hand/latin-400.css";
+import "@fontsource/reenie-beanie/latin-400.css";
 import "../styles/zine.css";
+import Wordmark from "../assets/notes-wordmark.svg";
 
 interface Props {
   title?: string;
   description?: string;
   current?: "contents" | "timeline" | "topics";
+  cover?: boolean;
+  paper?: "copier" | "newsprint";
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, cover = false, paper = "copier" } = Astro.props;
 const fullTitle = title ? `${title} · Notes · Misfit Development` : "Notes · Misfit Development";
 const desc = description ?? "The Misfit Development zine: essays, project write-ups, satire, and fixes.";
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const LogoTag = cover ? "h1" : "p";
+const nav = [
+  { href: "/", label: "Contents", key: "contents" },
+  { href: "/timeline/", label: "Timeline", key: "timeline" },
+  { href: "/topics/", label: "Topics", key: "topics" },
+  { href: "/feed.xml", label: "RSS", key: "rss" },
+];
 ---
 
 <!doctype html>
@@ -37,15 +46,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="masthead">
-        <a class="masthead-name" href="/">Notes</a>
-        <nav aria-label="Main">
-          <a href="/" aria-current={current === "contents" ? "page" : undefined}>Contents</a>
-          <a href="/timeline/" aria-current={current === "timeline" ? "page" : undefined}>Timeline</a>
-          <a href="/topics/" aria-current={current === "topics" ? "page" : undefined}>Topics</a>
-          <a href="/feed.xml">RSS</a>
+    <div class:list={["page", `paper-${paper}`]}>
+      <header class:list={["masthead", { "masthead-cover": cover }]}>
+        <div class="masthead-top">
+          <LogoTag class="logo">
+            <a href="/"><Wordmark aria-hidden="true" /><span class="sr-only">Notes</span></a>
+          </LogoTag>
+          {
+            cover && (
+              <div class="masthead-hand">
+                <p>And other bad engineering habits</p>
+                <p>
+                  For pinheads and programmers! <span class="ringed">Free</span>
+                </p>
+              </div>
+            )
+          }
+        </div>
+        <nav aria-label="Main" class="dotline">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={current === item.key ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
         </nav>
+        {cover && <p class="issue-line">a misfit development zine. essays, write-ups, satire and fixes. free on the internet.</p>}
       </header>
 
       <main id="main" tabindex="-1">
@@ -53,7 +80,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </main>
 
       <footer class="colophon">
-        <p>Typed, copied, and stapled by <a href="https://misfit.dev/">Misfit Development</a>.</p>
+        <p>Typed, <span class="typo" aria-hidden="true">copeid</span> copied, and stapled by <a href="https://misfit.dev/">Misfit Development</a>.</p>
         <p><a href="https://github.com/misfitdev">GitHub</a></p>
       </footer>
     </div>

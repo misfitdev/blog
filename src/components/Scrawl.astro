@@ -1,0 +1,14 @@
+---
+import Doodle from "./Doodle.astro";
+
+interface Props {
+  label?: string;
+}
+
+const { label = "nothing here yet" } = Astro.props;
+---
+
+<p class="ballpoint scrawl">
+  {label}
+  <Doodle name="underline" />
+</p>

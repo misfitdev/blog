@@ -1,17 +1,16 @@
 ---
 import Zine from "../layouts/Zine.astro";
-import Ransom from "../components/Ransom.astro";
 import EntryList from "../components/EntryList.astro";
-import Stamp from "../components/Stamp.astro";
+import Scrawl from "../components/Scrawl.astro";
 import { allPosts } from "../lib/posts";
 
 const posts = await allPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
 ---
 
-<Zine title="Timeline" description="Every note from Misfit Development, newest first." current="timeline">
+<Zine paper="newsprint" title="Timeline" description="Every note from Misfit Development, newest first." current="timeline">
   <header class="listing-head">
-    <Ransom text="Timeline" class="listing-title" />
+    <h1 class="listing-title">Timeline</h1>
     <p class="listing-blurb">Everything, newest first.</p>
   </header>
   {
@@ -23,7 +22,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
         </section>
       ))
     ) : (
-      <Stamp />
+      <Scrawl />
     )
   }
 </Zine>
