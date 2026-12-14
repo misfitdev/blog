@@ -1,0 +1,66 @@
+---
+import "../styles/zine.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: "contents" | "timeline" | "topics";
+  sheet?: "torn" | "page";
+}
+
+const { title, description, current, sheet = "page" } = Astro.props;
+const siteName = "Notes";
+const fullTitle = title ? `${title} · ${siteName} · Misfit Development` : `${siteName} · Misfit Development`;
+const desc = description ?? "The Misfit Development zine: essays, project write-ups, satire, and fixes.";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const asset = (p: string) => `/assets/misfit/${p}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Misfit Development" />
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Notes from Misfit Development" href="/feed.xml" />
+    <link rel="preload" href={asset("permanent-marker-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset("rubik-dirt-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={asset("site.css")} />
+    <slot name="head" />
+  </head>
+  <body class="zine">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class={`sheet sheet-${sheet}`}>
+      <header class="zine-masthead">
+        <a class="flyer-link" href="https://misfit.dev/">
+          <img src={asset("favicon.svg")} width="28" height="28" alt="" />
+          Misfit Development
+        </a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={current === "contents" ? "page" : undefined}>Contents</a>
+          <a href="/timeline/" aria-current={current === "timeline" ? "page" : undefined}>Timeline</a>
+          <a href="/topics/" aria-current={current === "topics" ? "page" : undefined}>Topics</a>
+          <a href="/feed.xml">RSS</a>
+        </nav>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="zine-footer">
+        <a class="github-sticker" href="https://github.com/misfitdev" aria-label="Misfit Development on GitHub">
+          <img src={asset("flyer-github.webp")} width="32" height="32" alt="" />
+        </a>
+        <a href="https://misfit.dev/">Back to the flyer</a>
+      </footer>
+    </div>
+  </body>
+</html>

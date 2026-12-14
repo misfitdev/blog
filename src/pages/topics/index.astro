@@ -1,0 +1,30 @@
+---
+import Zine from "../../layouts/Zine.astro";
+import Stamp from "../../components/Stamp.astro";
+import { allPosts, byTopic } from "../../lib/posts";
+
+const topics = byTopic(await allPosts());
+---
+
+<Zine title="Topics" description="Notes from Misfit Development, by topic." current="topics">
+  <header class="listing-head">
+    <h1 class="listing-title">Topics</h1>
+    <p class="listing-blurb">Threads that run across sections.</p>
+  </header>
+  {
+    topics.length > 0 ? (
+      <ul class="topic-index" role="list">
+        {topics.map(({ topic, slug, posts }) => (
+          <li>
+            <a href={`/topics/${slug}/`}>{topic}</a>
+            <span>
+              {posts.length} {posts.length === 1 ? "note" : "notes"}
+            </span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <Stamp />
+    )
+  }
+</Zine>

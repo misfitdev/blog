@@ -1,0 +1,28 @@
+---
+import Zine from "../../layouts/Zine.astro";
+import EntryList from "../../components/EntryList.astro";
+import { allPosts, byTopic, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  return byTopic(await allPosts()).map(({ topic, slug, posts }) => ({
+    params: { topic: slug },
+    props: { topic, posts },
+  }));
+}
+
+interface Props {
+  topic: string;
+  posts: Post[];
+}
+
+const { topic, posts } = Astro.props;
+---
+
+<Zine title={topic} description={`Notes from Misfit Development about ${topic}.`} current="topics">
+  <header class="listing-head">
+    <h1 class="listing-title">{topic}</h1>
+    <p class="listing-blurb">{posts.length} {posts.length === 1 ? "note" : "notes"}, newest first.</p>
+  </header>
+  <EntryList posts={posts} />
+  <p class="listing-foot"><a href="/topics/">All topics</a></p>
+</Zine>

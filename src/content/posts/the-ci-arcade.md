@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "The CI Arcade"
 date: 2025-08-12
-categories:
+section: prank-calls
+topics:
   - engineering
   - satire
 description: "Ship less. Save more. A fairness layer for CI that saves money by slowing you down just enough."
-published: true
-mermaid: true
 ---
 
 A fairness layer for CI that saves money by slowing you down just enough.
@@ -55,7 +53,7 @@ You don’t run CI. You buy a turn.
 ```
 
 ### Sequence diagram
-<div class="mermaid">
+```mermaid
 sequenceDiagram
   actor Dev as Developer
   participant TA as Token API
@@ -73,10 +71,10 @@ sequenceDiagram
   CQ->>TA: Mark token used
   CQ->>LG: Log job result + token id
   LG-->>Dev: Feedback summary
-</div>
+```
 
 ### Token state machine
-<div class="mermaid">
+```mermaid
 stateDiagram-v2
   [*] --> None
   None --> Active: Generate
@@ -85,7 +83,7 @@ stateDiagram-v2
   Active --> Invalid: Force issue (kill running job)
   Invalid --> Active: New token generated
   Used --> Active: New token generated
-</div>
+```
 
 ---
 
@@ -222,7 +220,7 @@ You don’t. Arcade Capacity is policy, not preference.
 ## Launch Assets
 
 ### One-pager diagram
-<div class="mermaid">
+```mermaid
 flowchart LR
   A[Request Token] -->|Active exists| B[Notify: reuse it]
   A -->|No active| C[Generate Token]
@@ -231,7 +229,7 @@ flowchart LR
   D -->|Invalid| F[Notify: token invalid]
   E --> G[Mark Token Used]
   G --> H[Log: job + token + outcome]
-</div>
+```
 
 ### Poster copy
 - Headline: "Ship less. Save more."
@@ -267,7 +265,7 @@ CPD credits pending accreditation (expected Q2).
 ---
 
 ## Appendix: Forced Issuance Flow
-<div class="mermaid">
+```mermaid
 sequenceDiagram
   actor Dev as Developer
   participant TA as Token API
@@ -284,5 +282,5 @@ sequenceDiagram
     TA-->>TA: Nothing to kill
   end
   TA-->>Dev: New active token issued
-</div>
+```
 

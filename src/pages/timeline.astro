@@ -1,0 +1,28 @@
+---
+import Zine from "../layouts/Zine.astro";
+import EntryList from "../components/EntryList.astro";
+import Stamp from "../components/Stamp.astro";
+import { allPosts } from "../lib/posts";
+
+const posts = await allPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<Zine title="Timeline" description="Every note from Misfit Development, newest first." current="timeline">
+  <header class="listing-head">
+    <h1 class="listing-title">Timeline</h1>
+    <p class="listing-blurb">Everything, newest first.</p>
+  </header>
+  {
+    years.length > 0 ? (
+      years.map((year) => (
+        <section class="year" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <EntryList posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
+        </section>
+      ))
+    ) : (
+      <Stamp />
+    )
+  }
+</Zine>

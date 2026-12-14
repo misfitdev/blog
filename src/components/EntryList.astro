@@ -1,0 +1,36 @@
+---
+import type { Post } from "../lib/posts";
+import { formatDate, isoDate } from "../lib/posts";
+import { sectionBySlug } from "../data/sections";
+
+interface Props {
+  posts: Post[];
+  showSection?: boolean;
+}
+
+const { posts, showSection = true } = Astro.props;
+---
+
+<ol class="entries" role="list">
+  {
+    posts.map((post) => (
+      <li class="entry">
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <div>
+          <a class="entry-title" href={`/${post.id}/`}>{post.data.title}</a>
+          <p>
+            {post.data.description}
+            {showSection && (
+              <>
+                {" "}
+                <span class="entry-filed">
+                  Filed under <a href={`/sections/${post.data.section}/`}>{sectionBySlug(post.data.section).name}</a>
+                </span>
+              </>
+            )}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

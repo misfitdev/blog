@@ -1,8 +1,5 @@
-_site
-.DS_Store
-.jekyll
-.jekyll-metadata
-.bundle
-.sass-cache
+dist
+.astro
 node_modules
-package.json
+.DS_Store
+*.log

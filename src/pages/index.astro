@@ -1,0 +1,76 @@
+---
+import Zine from "../layouts/Zine.astro";
+import Strip from "../components/Strip.astro";
+import Stamp from "../components/Stamp.astro";
+import { allPosts, bySection, coverStories, formatDate, formatShortDate, isoDate } from "../lib/posts";
+import { sectionBySlug } from "../data/sections";
+
+const posts = await allPosts();
+const cover = coverStories(posts);
+const contents = bySection(posts);
+---
+
+<Zine current="contents" sheet="torn">
+  <div class="cover">
+    <h1 class="cover-title">
+      <span class="cover-name"><i class="stock" aria-hidden="true"></i>Notes</span>
+      <span class="cover-sub"><i class="stock" aria-hidden="true"></i>A Misfit Development zine</span>
+    </h1>
+    <p class="cover-tagline"><i class="stock" aria-hidden="true"></i>Grabbed from the merch table. Essays, project write-ups, satire, and fixes.</p>
+  </div>
+
+  {
+    cover.length > 0 && (
+      <section class="cover-stories" aria-labelledby="cover-heading">
+        <Strip id="cover-heading">Fresh off the copier</Strip>
+        <ol class="stories" role="list" data-count={cover.length}>
+          {cover.map((post, i) => (
+            <li class:list={["story", { "story-lead": i === 0 }]}>
+              <i class="stock" aria-hidden="true" />
+              <h3>
+                <a href={`/${post.id}/`}>{post.data.title}</a>
+              </h3>
+              <p class="story-dek">{post.data.description}</p>
+              <p class="story-meta">
+                <a href={`/sections/${post.data.section}/`}>{sectionBySlug(post.data.section).name}</a>
+                <span aria-hidden="true"> · </span>
+                <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <section class="contents" aria-labelledby="contents-heading">
+    <Strip id="contents-heading" tone="ink">Contents</Strip>
+    <div class="departments">
+      {
+        contents.map(({ section, posts: list }) => (
+          <section class="department" aria-labelledby={`dept-${section.slug}`}>
+            <h3 id={`dept-${section.slug}`}>
+              <a href={`/sections/${section.slug}/`}>{section.name}</a>
+            </h3>
+            <p class="department-blurb">{section.blurb}</p>
+            {list.length > 0 ? (
+              <ul class="department-list" role="list">
+                {list.map((post) => (
+                  <li>
+                    <a href={`/${post.id}/`}>{post.data.title}</a>
+                    <time datetime={isoDate(post.data.date)}>
+                      {formatShortDate(post.data.date)}, {post.data.date.getUTCFullYear()}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Stamp />
+            )}
+          </section>
+        ))
+      }
+    </div>
+    <p class="contents-foot"><a href="/timeline/">Read it all in order, newest first</a></p>
+  </section>
+</Zine>
