@@ -16,11 +16,11 @@ Notes is the Misfit Development zine, published at `blog.misfit.dev`. The apex i
 
 ## Capabilities and Constraints
 
-- Jekyll 4 with `jekyll-toc`. Deploys through GitHub Pages (`actions/jekyll-build-pages`) and builds locally with Docker. Only plugins on the GitHub Pages allowlist are available.
-- Sections are a fixed, ordered list in `_data/sections.yml`. Each post declares one `section:`. The section order never changes, and posts inside a section are listed newest first.
+- Astro static site, Node pinned with mise. A GitHub Actions workflow builds it and deploys the output to GitHub Pages. It also builds locally with Docker.
+- Sections are a fixed, ordered list in `src/data/sections.ts`. Each post declares one `section:`. The section order never changes, and posts inside a section are listed newest first.
 - The home page is a contents page. It starts with 2–4 of the newest posts as featured cover stories, followed by every section, including empty ones, which show a "coming soon" line.
 - A separate reverse-chronological feed exists but is not the default view.
-- `categories` stay as cross-cutting topics.
+- `topics` are cross-cutting tags, separate from sections.
 - Only the favicon (`public/assets/misfit/favicon.svg`) is shared with the apex repo.
 
 ## Brand Commitments
@@ -32,7 +32,7 @@ Notes is the Misfit Development zine, published at `blog.misfit.dev`. The apex i
 
 ## Evidence on Hand
 
-- One post: `_posts/2025-08-12-the-ci-arcade.md` (satire).
+- One post: `src/content/posts/the-ci-arcade.md` (satire).
 - No other content. Never fabricate posts, issue numbers, or dates.
 
 ## Product Principles
