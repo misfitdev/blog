@@ -15,6 +15,7 @@
     "@fontsource/gochi-hand": "^5.3.1",
     "@fontsource/just-another-hand": "^5.3.1",
     "@fontsource/reenie-beanie": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "astro": "^7.5.1",
     "mermaid": "^12.4.1"
   },

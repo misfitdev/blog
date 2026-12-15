@@ -7,6 +7,7 @@ topics:
   - satire
 description: "Ship less. Save more. A fairness layer for CI that saves money by slowing you down just enough."
 ---
+import Polaroid from "../../components/Polaroid.astro";
 
 A fairness layer for CI that saves money by slowing you down just enough.
 
@@ -91,20 +92,20 @@ stateDiagram-v2
 Interface specifications. Lo-fi prototypes pending design review.
 
 ### 1) Home
-![Home: Get Token](/assets/ci-arcade/ci-arcade-home.png)
+<Polaroid name="ci-arcade-home" alt="The CI Arcade cabinet. The screen reads &quot;You have an active token&quot; above a GET TOKEN button." caption="home screen. get token!" />
 
 - Big "Get Token" button
 - "You have an active token" banner with a sad timer that counts up, not down
 
 ### 2) Queue + Force Issue
-![Queue and Force Issue](/assets/ci-arcade/ci-arcade-queue-force-issue.png)
+<Polaroid name="ci-arcade-queue-force-issue" alt="Queue screen: build #48219 at position 3 of 14, with Nudge, Bump, and Force Issue buttons and a Force Issue confirmation dialog." caption="the queue (3 of 14, ugh)" tilt="right" />
 
 - Status + position in line
 - Nudge/Bump controls
 - Destructive Force Issue modal with "I accept the chaos"
 
 ### 3) Leaderboards + Finance
-![Leaderboards + Finance Panel](/assets/ci-arcade/ci-arcade-leaderboard-finance.png)
+<Polaroid name="ci-arcade-leaderboard-finance" alt="Leaderboards: Weekly Shame Report. Least tokens used: Sam 2, Alex 3, Priya 3, Casey 4, Jordan 5. Finance panel: cost avoided month to date $1,480, parallelism debt trending down. Button: Increase Arcade Capacity (Finance only)." caption="leaderboard + finance" />
 
 - Least Tokens Used (weekly)
 - Finance panel with "Increase Arcade Capacity (Finance only)"
@@ -152,7 +153,7 @@ Hard token enforcement. Audit logs. Manager dashboards. Monthly Arcade Health Re
 - Quarterly "Build Intentionality" workshops (CPD credits available in select regions)
 - Custom Efficiency Score weighting aligned to your OKRs
 - Concierge terminology review: all system strings audited for growth-positive language
-- SLA: token issuance P99 < 45 s (intentional — supports deliberate commit practices)
+- SLA: token issuance P99 &lt; 45 s (intentional — supports deliberate commit practices)
 - Joint "Capacity Planning" briefing with Finance, quarterly
 
 ---
