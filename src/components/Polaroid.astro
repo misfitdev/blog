@@ -7,30 +7,11 @@ interface Props {
 }
 
 const { name, alt, caption, tilt = "left" } = Astro.props;
-const base = "/assets/ci-arcade";
 ---
 
-<figure class:list={["polaroid", `polaroid-${tilt}`]} data-view="photo">
+<figure class:list={["polaroid", `polaroid-${tilt}`]}>
   <div class="polaroid-print">
-    <img class="polaroid-photo" src={`${base}/${name}-polaroid.webp`} alt={alt} width="900" height="900" loading="lazy" decoding="async" />
-    <div class="polaroid-ansi" hidden>
-      <img src={`${base}/${name}-ansi.png`} alt={`${alt} Redrawn as a 16-color ANSI BBS screen.`} width="640" height="400" loading="lazy" decoding="async" />
-    </div>
+    <img class="polaroid-photo" src={`/assets/ci-arcade/${name}-polaroid.webp`} alt={alt} width="900" height="900" loading="lazy" decoding="async" />
   </div>
   <figcaption>{caption}</figcaption>
-  <button class="polaroid-flip" type="button" aria-pressed="false">view as ANSI</button>
 </figure>
-
-<script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>(".polaroid-flip")) {
-    button.addEventListener("click", () => {
-      const figure = button.closest<HTMLElement>(".polaroid")!;
-      const ansi = figure.dataset.view !== "ansi";
-      figure.dataset.view = ansi ? "ansi" : "photo";
-      figure.querySelector<HTMLElement>(".polaroid-photo")!.hidden = ansi;
-      figure.querySelector<HTMLElement>(".polaroid-ansi")!.hidden = !ansi;
-      button.setAttribute("aria-pressed", String(ansi));
-      button.textContent = ansi ? "view the polaroid" : "view as ANSI";
-    });
-  }
-</script>

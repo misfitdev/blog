@@ -21,11 +21,13 @@ preview:
 docker:
     docker build -t misfit-notes . && docker run --rm -p 4000:4000 misfit-notes
 
-# Render a source image as a Polaroid WebP: just art art/ci-arcade/x.png public/assets/ci-arcade [crop-y]
-art src out yoff="0":
-    tools/zine-art.sh {{src}} {{out}} {{yoff}}
-
-# Write the CI Arcade BBS screens (.ans) and render them with ansilove
-ansi:
+# Build the CI Arcade BBS screens and their Polaroids (needs ansilove)
+arcade:
     python3 -I tools/ansi-screens.py art/ci-arcade
-    for f in art/ci-arcade/*.ans; do n=$(basename "${f%.ans}"); ansilove -q -o "public/assets/ci-arcade/$n-ansi.png" "$f" >/dev/null; done
+    for f in art/ci-arcade/*.ans; do ansilove -q -o "${f%.ans}-ansi.png" "$f" >/dev/null; done
+    tools/crt-shot.sh art/ci-arcade/ci-arcade-home-ansi.png build/ci-arcade-home.png art/ci-arcade/ci-arcade-home.png
+    tools/crt-shot.sh art/ci-arcade/ci-arcade-queue-force-issue-ansi.png build/ci-arcade-queue-force-issue.png
+    tools/crt-shot.sh art/ci-arcade/ci-arcade-leaderboard-finance-ansi.png build/ci-arcade-leaderboard-finance.png
+    tools/zine-art.sh build/ci-arcade-home.png public/assets/ci-arcade 60
+    tools/zine-art.sh build/ci-arcade-queue-force-issue.png public/assets/ci-arcade
+    tools/zine-art.sh build/ci-arcade-leaderboard-finance.png public/assets/ci-arcade

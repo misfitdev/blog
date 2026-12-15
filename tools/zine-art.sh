@@ -19,6 +19,6 @@ magick "$src" -crop "${side}x${side}+0+${yoff}" +repage -resize 900x900 \
   +level 13%,93% \
   -blur 0x0.6 \
   \( -size 900x900 radial-gradient:white-'#c9b79c' -level 45%,100% \) -compose multiply -composite \
-  -attenuate 0.35 +noise Gaussian \
+  \( +clone -fill gray50 -colorize 100 -attenuate 0.5 +noise Gaussian -colorspace gray \) -compose overlay -composite \
   "$tmp/polaroid.png"
 cwebp -quiet -q 82 -m 6 -sharp_yuv "$tmp/polaroid.png" -o "$out/$name-polaroid.webp"
