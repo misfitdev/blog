@@ -8,19 +8,19 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
-    "@fontsource/anton": "^5.3.1",
-    "@fontsource/courier-prime": "^5.3.1",
-    "@fontsource/gochi-hand": "^5.3.1",
-    "@fontsource/just-another-hand": "^5.3.1",
-    "@fontsource/reenie-beanie": "^5.3.1",
-    "@fontsource/vt323": "^5.3.1",
-    "astro": "^7.5.1",
-    "mermaid": "^12.4.1"
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/gochi-hand": "^6.0.0",
+    "@fontsource/just-another-hand": "^6.0.0",
+    "@fontsource/reenie-beanie": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
+    "astro": "^7.5.3",
+    "mermaid": "^13.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
